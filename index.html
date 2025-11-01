@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Water Heating System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Navigation Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+            padding: 40px 0;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar h1 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            padding: 0 30px;
+            text-align: center;
+        }
+
+        .sidebar .subtitle {
+            color: #a8c5ff;
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+            padding: 0 30px;
+            text-align: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu button {
+            width: 100%;
+            padding: 18px 30px;
+            background: transparent;
+            border: none;
+            color: #e0e7ff;
+            text-align: left;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-menu button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffd700;
+            border-left-color: #ffd700;
+        }
+
+        .nav-menu button.active {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border-left-color: #ffd700;
+            font-weight: 600;
+        }
+
+        .nav-menu button::before {
+            content: '☀';
+            font-size: 1.3rem;
+        }
+
+        /* Main Content Area */
+        .content {
+            flex: 1;
+            padding: 50px 60px;
+            overflow-y: auto;
+            background: linear-gradient(to bottom, #f8f9ff 0%, #ffffff 100%);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Home Page */
+        .home-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .home-header h2 {
+            font-size: 2.8rem;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .home-header p {
+            font-size: 1.2rem;
+            color: #5a6c8f;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .project-overview {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+        }
+
+        .project-overview h3 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        .project-overview p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        /* Activity 1 Styles */
+        .diagram-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .diagram-container h3 {
+            color: #1e3c72;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .diagram-placeholder {
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            border: 3px dashed #3b82f6;
+            border-radius: 12px;
+            padding: 60px 20px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            color: #1e40af;
+        }
+
+        .diagram-description {
+            text-align: left;
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-top: 15px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #ffd700;
+            transition: transform 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateX(5px);
+        }
+
+        .section-card h3 {
+            color: #1e3c72;
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-card p, .section-card li {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+        }
+
+        .section-card ul, .section-card ol {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+
+        .section-card li {
+            margin-bottom: 10px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .benefit-item {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .benefit-item h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .benefit-item p {
+            color: #5a6c8f;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 5px solid #f59e0b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        /* Placeholder for Activities 2 and 3 */
+        .coming-soon {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .coming-soon h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .coming-soon p {
+            font-size: 1.2rem;
+            color: #5a6c8f;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .home-header h2 {
+                font-size: 2rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <h1>Project Portfolio</h1>
+            <div style="margin: 25px 30px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; border-left: 4px solid #ffd700;">
+                <p style="color: #ffd700; font-size: 0.95rem; margin-bottom: 8px; font-weight: 600;">Name: Arjav Jain</p>
+                <p style="color: #e0e7ff; font-size: 0.85rem; margin-bottom: 5px;">Reg. No.: RA2311003010527</p>
+                <p style="color: #e0e7ff; font-size: 0.85rem;">Branch: CSE Core</p>
+            </div>
+            <ul class="nav-menu">
+                <li><button onclick="showPage('activity1')" class="active">Activity 1</button></li>
+                <li><button onclick="showPage('activity2')">Activity 2</button></li>
+                <li><button onclick="showPage('activity3')">Activity 3</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Activity 1 Page -->
+            <div id="activity1" class="page active">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 2.5rem; color: #1e3c72; margin-bottom: 10px;">Solar Water Heating System for a University Hostel with Hot Water Demand of 2000 Liters/Day</h2>
+                </div>
+
+                <!-- Block Diagram Section -->
+                <div class="diagram-container">
+                    <h3>🖼️ Block Diagram of Solar Water Heating System</h3>
+                    <div class="diagram-placeholder">
+                        <img src="activity-1.png" alt="Solar Water Heating System Diagram" style="max-width: 100%; height: auto;">
+                        
+                    </div>
+                    <div class="diagram-description">
+                        The diagram above illustrates the working principle of a solar water heating system. Solar collectors absorb sunlight and transfer heat to circulating water, which is stored in an insulated tank. The hot water is then supplied to hostel taps for daily use, while a boiler provides backup heating during cloudy days. This eco-friendly system ensures a steady, efficient, and sustainable hot water supply for the entire hostel.
+                    </div>
+                </div>
+
+                <!-- Source of Energy -->
+                <div class="section-card">
+                    <h3>🔆 Source of Energy</h3>
+                    <p>The primary energy source is <strong>solar radiation</strong> — the heat energy emitted by the sun. This renewable and abundant energy is freely available throughout the day. India, with its high solar insolation (4–7 kWh/m²/day on average), provides excellent conditions for efficient solar water heating, especially in hostel buildings with large roof areas suitable for collector installation.</p>
+                </div>
+
+                <!-- Conversion Process -->
+                <div class="section-card">
+                    <h3>⚙️ Conversion Process</h3>
+                    <p>The system works by converting solar energy into thermal energy:</p>
+                    <ol>
+                        <li><strong>Solar collectors</strong> (usually flat-plate or evacuated tube types) absorb sunlight and transfer the heat to a working fluid (typically water or an antifreeze solution).</li>
+                        <li>The heated fluid circulates through an <strong>insulated storage tank</strong>, where it transfers heat to the water through a heat exchanger.</li>
+                        <li>The process is supported by <strong>pumps and controllers</strong> in active systems or natural thermosiphon circulation in passive systems, ensuring continuous and efficient heat transfer.</li>
+                    </ol>
+                </div>
+
+                <!-- Output / Utilization -->
+                <div class="section-card">
+                    <h3>💧 Output / Utilization</h3>
+                    <p>The output of the system is <strong>hot water at 50–60 °C</strong>, stored in a well-insulated tank for hostel use. This hot water is supplied to bathrooms, kitchens, and laundry areas, meeting the daily demand of <strong>2000 liters per day</strong> without relying on electric or fuel-based heaters. Backup heating (using electricity or gas) can be provided for cloudy days to ensure an uninterrupted supply.</p>
+                </div>
+
+                <!-- Real-World Application -->
+                <div class="section-card">
+                    <h3>🌍 Real-World Application Relevance</h3>
+                    <p>Implementing a solar water heating system in a university hostel delivers several benefits:</p>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <h4>💰 Energy Cost Savings</h4>
+                            <p>Significantly reduces electricity and LPG consumption, lowering operational expenses.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>🌱 Environmental Sustainability</h4>
+                            <p>Lower greenhouse gas emissions contribute to combating climate change.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>📚 Educational Value</h4>
+                            <p>Showcases renewable energy technologies to students, promoting awareness and learning.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>🔧 Low Maintenance</h4>
+                            <p>Long lifespan and minimal upkeep make it ideal for institutional setups.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 2 Page -->
+            <div id="activity2" class="page">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 2.5rem; color: #1e3c72; margin-bottom: 10px;">Biomass-Based Biogas Generation System for a Dairy Farm Handling 100 Cattle</h2>
+                </div>
+
+                <!-- Block Diagram Section -->
+                <div class="diagram-container">
+                    <h3>🖼️ Comparison: Standard Dairy Operation vs. Biogas Plant Scenario</h3>
+                    <div class="diagram-placeholder">
+                        <img src="activity-2.png" alt="Biogas Generation System Diagram" style="max-width: 100%; height: auto;">
+                    </div>
+                    <div class="diagram-description">
+                        The diagram illustrates the transformation from a traditional manure management system to a biogas-based energy cycle, showing how manure and agricultural waste can be converted into power, heat, and fertilizer, while reducing methane emissions and improving farm profitability.
+                    </div>
+                </div>
+
+                <!-- Source of Energy -->
+                <div class="section-card">
+                    <h3>🔹 Source of Energy</h3>
+                    <p>The primary source of energy in this system is <strong>biomass derived from dairy cattle manure and agricultural residues</strong> such as wheat straw. A dairy farm with 100 cattle produces a significant amount of organic waste daily, which contains high levels of degradable organic matter. This waste, when processed under anaerobic (oxygen-free) conditions, becomes an excellent feedstock for biogas production. The inclusion of crop residues enhances gas yield and ensures optimal nutrient balance for microbial activity.</p>
+                </div>
+
+                <!-- Conversion Process -->
+                <div class="section-card">
+                    <h3>🔹 Conversion Process</h3>
+                    <p>The collected manure and crop residues are mixed and fed into an <strong>anaerobic digester</strong>, where microorganisms break down the organic material in the absence of oxygen. This process releases a mixture of gases known as <strong>biogas</strong>, primarily composed of methane (CH₄) and carbon dioxide (CO₂).</p>
+                    <p>The biogas is then directed to a <strong>Combined Heat and Power (CHP) unit</strong>, which converts methane into electricity and usable heat energy. The remaining slurry, called <strong>digestate</strong>, is rich in nutrients like nitrogen and phosphorus and can be used as an organic fertilizer for agricultural fields.</p>
+                </div>
+
+                <!-- Output and Utilization -->
+                <div class="section-card">
+                    <h3>🔹 Output and Utilization</h3>
+                    <p>The system produces three valuable outputs:</p>
+                    
+                    <div class="benefits-grid" style="margin-top: 20px;">
+                        <div class="benefit-item">
+                            <h4>⚡ Biogas</h4>
+                            <p>Utilized in the CHP unit to generate power and heat for on-farm use (e.g., lighting, water heating, or milking operations).</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>🔥 Heat Energy</h4>
+                            <p>Used to maintain digester temperature or for domestic water heating.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>🌾 Digestate</h4>
+                            <p>A nutrient-rich by-product used as fertilizer to improve soil health and crop yield.</p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 20px;">This integrated process ensures maximum energy recovery and sustainable waste management for the dairy farm.</p>
+                </div>
+
+                <!-- Real-World Application -->
+                <div class="section-card">
+                    <h3>🔹 Real-World Application Relevance</h3>
+                    <p>Biogas systems in dairy farms offer a sustainable and circular energy solution. They <strong>reduce greenhouse gas emissions</strong>, particularly methane that would otherwise escape from open manure storage. By converting waste into renewable energy, the system helps lower electricity costs, supports rural energy independence, and contributes to cleaner farming practices.</p>
+                    
+                    <p>The digestate replaces chemical fertilizers, reducing environmental pollution while improving soil fertility. Overall, this system demonstrates how biomass-to-energy conversion can make dairy farming more <strong>eco-friendly, energy-efficient, and economically viable</strong>.</p>
+
+                    <div class="benefits-grid" style="margin-top: 25px;">
+                        <div class="benefit-item">
+                            <h4>🌍 Environmental Impact</h4>
+                            <p>Reduces methane emissions and greenhouse gases from open manure storage.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>💰 Economic Benefits</h4>
+                            <p>Lower electricity costs and reduced fertilizer expenses increase farm profitability.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>♻️ Circular Economy</h4>
+                            <p>Waste becomes a resource, creating a sustainable closed-loop system.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>🌾 Soil Health</h4>
+                            <p>Nutrient-rich digestate improves soil fertility without chemical inputs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3 Page -->
+            <div id="activity3" class="page">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 2.5rem; color: #1e3c72; margin-bottom: 10px;">Ocean Thermal Energy Conversion (OTEC) System for Electricity Production and Freshwater Generation</h2>
+                </div>
+
+                <!-- Block Diagram Section -->
+                <div class="diagram-container">
+                    <h3>🖼️ Closed-Cycle OTEC System Diagram</h3>
+                    <div class="diagram-placeholder">
+                        <img src="activity-3.png" alt="OTEC System Diagram" style="max-width: 100%; height: auto;">
+                        
+                    </div>
+                    <div class="diagram-description">
+                        The diagram illustrates how warm and cold seawater are used to drive a turbine via a working fluid loop, producing electricity and enabling freshwater generation from ocean resources.
+                    </div>
+                </div>
+
+                <!-- Source of Energy -->
+                <div class="section-card">
+                    <h3>🔹 Source of Energy</h3>
+                    <p>The source of energy for an OTEC system is the <strong>temperature difference between warm surface seawater and cold deep seawater</strong>. In tropical and subtropical oceans, surface temperatures reach around 25–28°C, while at depths of about 1 km, the temperature drops to around 4–5°C. This natural thermal gradient serves as a renewable energy resource that can be harnessed continuously throughout the year, providing a steady and sustainable source of power.</p>
+                </div>
+
+                <!-- Conversion Process -->
+                <div class="section-card">
+                    <h3>🔹 Conversion Process</h3>
+                    <p>In this closed-cycle OTEC system, a working fluid (such as ammonia) with a low boiling point is circulated within a closed loop:</p>
+                    <ol>
+                        <li><strong>Warm seawater</strong> is pumped into an evaporator, where it transfers heat to the working fluid, causing it to vaporize.</li>
+                        <li>The <strong>high-pressure vapor</strong> expands through a turbine, which drives a generator to produce electricity.</li>
+                        <li>The vapor then passes through a <strong>condenser</strong>, where cold seawater from the deep ocean cools and condenses it back into liquid form.</li>
+                        <li>A <strong>pump</strong> recirculates the liquid working fluid to the evaporator, completing the cycle.</li>
+                    </ol>
+                    <p style="margin-top: 15px;">Additionally, when seawater vapor itself is condensed, <strong>freshwater can be obtained</strong> as a valuable by-product.</p>
+                </div>
+
+                <!-- Output and Utilization -->
+                <div class="section-card">
+                    <h3>🔹 Output and Utilization</h3>
+                    <p>The system generates two main outputs:</p>
+                    
+                    <div class="benefits-grid" style="margin-top: 20px;">
+                        <div class="benefit-item">
+                            <h4>⚡ Electricity</h4>
+                            <p>Produced by the turbine-generator and supplied for coastal power needs.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>💧 Freshwater</h4>
+                            <p>Generated from condensed water vapor, suitable for drinking and irrigation in coastal or island regions.</p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 20px;">OTEC systems can also support <strong>aquaculture, air conditioning, and desalination</strong> applications using the temperature gradients of seawater.</p>
+                </div>
+
+                <!-- Real-World Application -->
+                <div class="section-card">
+                    <h3>🔹 Real-World Application Relevance</h3>
+                    <p>OTEC technology has immense potential for sustainable coastal development. It provides <strong>clean and continuous electricity</strong> with no greenhouse gas emissions, supports freshwater generation, and promotes energy independence for island nations and remote coastal areas.</p>
+                    
+                    <p>By harnessing the vast thermal energy stored in the oceans, OTEC contributes to <strong>renewable energy diversification, climate change mitigation, and sustainable resource utilization</strong> — making it a vital part of the future global energy mix.</p>
+
+                    <div class="benefits-grid" style="margin-top: 25px;">
+                        <div class="benefit-item">
+                            <h4>🌍 Clean Energy</h4>
+                            <p>Zero greenhouse gas emissions with continuous renewable power generation.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>💧 Water Security</h4>
+                            <p>Provides freshwater for drinking and agriculture in water-scarce regions.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>🏝️ Energy Independence</h4>
+                            <p>Empowers island nations and remote coastal communities with local energy.</p>
+                        </div>
+                        <div class="benefit-item">
+                            <h4>🔄 Multiple Applications</h4>
+                            <p>Supports aquaculture, air conditioning, and desalination processes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const buttons = document.querySelectorAll('.nav-menu button');
+            
+            pages.forEach(page => page.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
